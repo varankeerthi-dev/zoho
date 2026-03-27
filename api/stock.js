@@ -5,7 +5,7 @@ const ZOHO_ORG_ID        = process.env.ZOHO_ORG_ID;
 const APP_SECRET         = process.env.APP_SECRET;
 
 async function getAccessToken() {
-  const res = await fetch('https://accounts.zoho.com/oauth/v2/token', {
+  const res = await fetch('https://accounts.zoho.in/oauth/v2/token', {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({
@@ -24,7 +24,7 @@ async function fetchAllItems(token) {
   let page = 1, all = [];
   while (true) {
     const res = await fetch(
-      `https://www.zohoapis.com/books/v3/items?organization_id=${ZOHO_ORG_ID}&page=${page}&per_page=200`,
+      `https://www.zohoapis.in/books/v3/items?organization_id=${ZOHO_ORG_ID}&page=${page}&per_page=200`,
       { headers: { Authorization: `Zoho-oauthtoken ${token}` } }
     );
     const data = await res.json();
@@ -38,7 +38,7 @@ async function fetchAllItems(token) {
 
 async function fetchWarehouses(token) {
   const res = await fetch(
-    `https://www.zohoapis.com/books/v3/settings/warehouses?organization_id=${ZOHO_ORG_ID}`,
+    `https://www.zohoapis.in/books/v3/settings/warehouses?organization_id=${ZOHO_ORG_ID}`,
     { headers: { Authorization: `Zoho-oauthtoken ${token}` } }
   );
   const data = await res.json();
@@ -47,7 +47,7 @@ async function fetchWarehouses(token) {
 
 async function fetchItemDetail(token, itemId) {
   const res = await fetch(
-    `https://www.zohoapis.com/books/v3/items/${itemId}?organization_id=${ZOHO_ORG_ID}`,
+    `https://www.zohoapis.in/books/v3/items/${itemId}?organization_id=${ZOHO_ORG_ID}`,
     { headers: { Authorization: `Zoho-oauthtoken ${token}` } }
   );
   const data = await res.json();
